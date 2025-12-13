@@ -1,0 +1,13 @@
+{
+  "name": "bill-split-app",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "cd server && npm start",
+    "client": "cd client && npm run dev",
+    "server": "cd server && npm run dev",
+    "dev": "concurrently \"npm run server\" \"npm run client\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
