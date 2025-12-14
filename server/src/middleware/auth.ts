@@ -18,7 +18,9 @@ export const verifyToken = (req: AuthRequest, res: Response, next: NextFunction)
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET as string);
-    req.user = decoded as AuthRequest['user'];
+    // Explicitly cast decoded to the expected user type to handle potential undefined issues
+    // or just rely on the fact that jwt.verify throws if invalid.
+    req.user = decoded as { id: number; username: string; role: 'super_admin' | 'admin' | 'user' };
     next();
   } catch (err) {
     res.status(400).json({ message: 'Invalid token.' });

@@ -9,7 +9,7 @@ export function Card({ className, children, ...props }: CardProps) {
   return (
     <div
       className={cn(
-        'rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-md transition-shadow hover:shadow-lg',
+        'rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-sm hover:shadow-md transition-all duration-300',
         className
       )}
       {...props}
@@ -20,7 +20,7 @@ export function Card({ className, children, ...props }: CardProps) {
 }
 
 export function CardHeader({ className, children, ...props }: CardProps) {
-  return <div className={cn('p-6 pb-2', className)} {...props}>{children}</div>;
+  return <div className={cn('p-6 pb-4', className)} {...props}>{children}</div>;
 }
 
 export function CardContent({ className, children, ...props }: CardProps) {
